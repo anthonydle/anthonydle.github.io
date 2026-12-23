@@ -1,6 +1,6 @@
 # ---- Your details: change these ----
-title: AI security write-ups        # your name works well here
-author: ""                          # your name, used in link previews and the feed
+title: "Anthony Le | AI Security"
+author: Anthony Le
 tagline: I build AI systems, attack them, and write down what I learn.
 description: Write-ups, projects and notes on securing AI systems.
 github_username: anthonydle                 # connects the GitHub links and the repository list
