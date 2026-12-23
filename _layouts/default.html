@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="dark">
-{% comment %}The SEO plugin drops "|" from the site title, so put it back.{% endcomment %}{% capture seo %}{% seo %}{% endcapture %}{% assign plain = site.title | replace: " | ", " " %}{{ seo | replace: plain, site.title }}
+{% comment %}The SEO plugin drops "|" from the site title, so put it back.{% endcomment %}{% capture seo %}{% seo %}{% endcapture %}{% assign plain = site.title | replace: " | ", " " %}{% assign plain_html = plain | escape %}{% assign title_html = site.title | escape %}{{ seo | replace: plain_html, title_html | replace: plain, site.title }}
 {% feed_meta %}
 <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
 <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
