@@ -1,0 +1,7 @@
+<ul class="register">{% for post in include.posts %}
+  <li data-kind="{{ post.kind | default: 'notes' }}"><a href="{{ post.url | relative_url }}">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>
+    <span><strong>{{ post.title | escape }}</strong>{% if post.description %}<span class="sum">{{ post.description | escape }}</span>{% endif %}</span>
+    <span class="kind">{% case post.kind %}{% when 'lab' %}Lab{% when 'project' %}Project report{% else %}Notes{% endcase %}</span>
+  </a></li>{% endfor %}
+</ul>

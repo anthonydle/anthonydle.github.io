@@ -1,0 +1,6 @@
+{% for p in include.items %}<article class="project">
+  <h3>{{ p.title | escape }}</h3>
+  <p>{{ p.summary | escape }}</p>
+  {% if p.result %}<p class="result"><strong>Result:</strong> {{ p.result | escape }}</p>{% endif %}
+  {% if p.repo or p.writeup %}<p class="links">{% if p.repo %}<a href="{{ p.repo | escape }}">Code</a>{% endif %}{% if p.writeup %}<a href="{{ p.writeup | relative_url }}">Write-up</a>{% endif %}</p>{% endif %}
+</article>{% endfor %}
