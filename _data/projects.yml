@@ -1,6 +1,12 @@
 # Projects shown on the site, in this order.
 # status: planned | building | shipped
 # Optional: repo (https link), writeup (e.g. /writeups/my-post/), result (one measured sentence)
+- title: Log triage tool
+  status: planned
+  summary: Reads sign-in logs, spots brute-force and unusual activity, and maps each finding to MITRE ATT&CK.
+- title: Break and fix an API
+  status: planned
+  summary: A small API with deliberate flaws, the exploits that prove them, and tests showing each fix holds.
 - title: SOC investigation assistant
   status: planned
   summary: Answers questions about security alerts from runbooks and logs, cites its sources, and only retrieves what the user is allowed to see.
