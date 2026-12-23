@@ -1,0 +1,12 @@
+# Projects shown on the site, in this order.
+# status: planned | building | shipped
+# Optional: repo (https link), writeup (e.g. /writeups/my-post/), result (one measured sentence)
+- title: SOC investigation assistant
+  status: planned
+  summary: Answers questions about security alerts from runbooks and logs, cites its sources, and only retrieves what the user is allowed to see.
+- title: Red-teaming the assistant
+  status: planned
+  summary: A repeatable attack suite covering prompt injection, data exfiltration and tool misuse, reported as success rates.
+- title: Policy gateway for AI agents
+  status: planned
+  summary: Sits between an agent and its tools, enforces limits in code, and asks a person before risky actions.
