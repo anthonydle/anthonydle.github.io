@@ -1,0 +1,12 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<h1>Projects</h1>
+<p class="lead">What I've finished, what I'm building, and what comes next.</p>
+{% assign groups = "shipped:Finished,building:Building now,planned:Up next" | split: "," %}
+{% for g in groups %}{% assign p = g | split: ":" %}{% assign items = site.data.projects | where: "status", p[0] %}
+{% if items.size > 0 %}<section><h2>{{ p[1] }}</h2><div class="grid">{% include projects.html items=items %}</div></section>{% endif %}{% endfor %}
+{% if site.github_username != "" %}<section><h2>Recently updated on GitHub</h2>
+<div id="repos" data-user="{{ site.github_username | escape }}"><p class="muted">See my code at <a href="https://github.com/{{ site.github_username }}">github.com/{{ site.github_username }}</a>.</p></div></section>{% endif %}

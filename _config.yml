@@ -1,0 +1,23 @@
+# ---- Your details: change these ----
+title: AI security write-ups        # your name works well here
+author: ""                          # your name, used in link previews and the feed
+tagline: I build AI systems, attack them, and write down what I learn.
+description: Write-ups, projects and notes on securing AI systems.
+github_username: anthonydle                 # connects the GitHub links and the repository list
+linkedin: ""                        # full https:// link, or leave blank
+email: ""                           # shown publicly if set, or leave blank
+url: https://anthonydle.github.io                             # https://your-domain.com
+baseurl: ""                         # leave blank for a custom domain or USERNAME.github.io
+
+# ---- Site settings ----
+permalink: /writeups/:title/
+timezone: Etc/UTC
+markdown: kramdown
+kramdown: { input: GFM, syntax_highlighter: rouge }
+plugins: [jekyll-feed, jekyll-seo-tag, jekyll-sitemap]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "", type: drafts }
+    values: { layout: post }
+exclude: [README.md]

@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>{{ site.tagline | escape }}</h1>
+  <p class="lead">{{ site.description | escape }}</p>
+</section>
+<section>
+  <h2>Latest write-ups</h2>
+  {% if site.posts.size > 0 %}{% assign latest = site.posts | slice: 0, 5 %}{% include register.html posts=latest %}
+  {% if site.posts.size > 5 %}<p><a href="{{ '/writeups/' | relative_url }}">All {{ site.posts.size }} write-ups</a></p>{% endif %}
+  {% else %}<p class="muted">The first write-up is on its way.</p>{% endif %}
+</section>
+{% assign shipped = site.data.projects | where: "status", "shipped" %}{% assign building = site.data.projects | where: "status", "building" %}{% assign planned = site.data.projects | where: "status", "planned" %}
+{% if shipped.size > 0 %}<section><h2>Finished projects</h2><div class="grid">{% include projects.html items=shipped %}</div></section>{% endif %}
+{% if building.size > 0 %}<section><h2>Building now</h2><div class="grid">{% include projects.html items=building %}</div></section>{% endif %}
+{% if shipped.size == 0 and building.size == 0 and planned.size > 0 %}<section><h2>Up next</h2><div class="grid">{% include projects.html items=planned %}</div></section>{% endif %}

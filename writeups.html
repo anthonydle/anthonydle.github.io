@@ -1,0 +1,17 @@
+---
+layout: default
+title: Write-ups
+permalink: /writeups/
+---
+<h1>Write-ups</h1>
+<p class="lead">Labs, project reports, and notes on what I'm learning.</p>
+{% if site.posts.size > 0 %}
+<div class="filter" role="group" aria-label="Filter write-ups" hidden>
+  <button type="button" data-filter="" aria-pressed="true">All</button>
+  <button type="button" data-filter="lab" aria-pressed="false">Labs</button>
+  <button type="button" data-filter="project" aria-pressed="false">Project reports</button>
+  <button type="button" data-filter="notes" aria-pressed="false">Notes</button>
+</div>
+{% include register.html posts=site.posts %}
+<p class="muted" id="none" hidden>Nothing of this kind yet.</p>
+{% else %}<p class="muted">The first write-up is on its way.</p>{% endif %}
