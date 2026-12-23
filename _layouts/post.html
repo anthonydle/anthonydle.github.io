@@ -1,0 +1,20 @@
+---
+layout: default
+---
+{% assign kinds = "lab:Lab,project:Project report,notes:Notes" | split: "," %}
+<article>
+  <header class="head">
+    <p class="meta">{% for k in kinds %}{% assign p = k | split: ":" %}{% if p[0] == page.kind %}{{ p[1] }}, {% endif %}{% endfor %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time></p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description | escape }}</p>{% endif %}
+    {% if page.target or page.result or page.maps_to or page.repo %}
+    <dl class="facts">
+      {% if page.target %}<div><dt>Target</dt><dd>{{ page.target | escape }}</dd></div>{% endif %}
+      {% if page.result %}<div><dt>Result</dt><dd>{{ page.result | escape }}</dd></div>{% endif %}
+      {% if page.maps_to %}<div><dt>Maps to</dt><dd>{{ page.maps_to | join: ", " | escape }}</dd></div>{% endif %}
+      {% if page.repo %}<div><dt>Code</dt><dd><a href="{{ page.repo | escape }}">View on GitHub</a></dd></div>{% endif %}
+    </dl>{% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+  <p class="back"><a href="{{ '/writeups/' | relative_url }}">All write-ups</a></p>
+</article>
