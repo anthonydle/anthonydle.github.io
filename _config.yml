@@ -6,7 +6,7 @@ description: Write-ups, projects and notes on securing AI systems.
 github_username: anthonydle                 # connects the GitHub links and the repository list
 linkedin: ""                        # full https:// link, or leave blank
 email: ""                           # shown publicly if set, or leave blank
-url: https://anthonydle.github.io                             # https://your-domain.com
+url: https://anthonydle.com           # the site address
 baseurl: ""                         # leave blank for a custom domain or USERNAME.github.io
 
 # ---- Site settings ----
